@@ -292,8 +292,10 @@ print(subj_df.groupby("group")[["acc_all","acc_BB","acc_EM","REC_all",
                                   "mrt_all","conf_mean"]].mean().round(3))
 
 # ─────────────────────────────────────────────────────────────────────────────
-# 3.  CROSS-VARIABLE COMBINATIONS  (experimental)
+# 3.  CROSS-VARIABLE COMBINATIONS  (experimental) 
 # ─────────────────────────────────────────────────────────────────────────────
+
+# contributed by Chandana Pappula
 
 # ═══════════════════════════════════════════════════════════════════════════
 # COMBO A: Group × Frame Type  (2×2 core interaction)
