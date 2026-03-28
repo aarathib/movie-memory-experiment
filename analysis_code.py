@@ -57,7 +57,7 @@ def add_significance(ax, x1, x2, y, p):
     ax.text((x1+x2)/2, y+h, stars, ha="center", va="bottom", fontsize=10)
 
 # ─────────────────────────────────────────────────────────────────────────────
-# 1.  LOAD & PREPROCESS DATA
+# 1.  LOAD & PREPROCESS DATA (Contributed by Aarathi)
 # ─────────────────────────────────────────────────────────────────────────────
 tl = pd.read_csv("target_and_lures.csv")
 tl["frame_type"] = tl["target_img"].str.extract(r"Vid\d+_(BB|EM)_T", expand=False)
@@ -88,6 +88,8 @@ demo["Vision"]     = demo["Vision"].str.strip()
 # Simplify Vision
 demo["Vision_simple"] = demo["Vision"].replace(
     {"Corrected to normal": "Corrected", "Uncorrected vision difficulty": "Corrected"})
+
+print(demo)
 
 csv_files = glob.glob("sub*_recognitionstage_*.csv")
 print(f"Found {len(csv_files)} subject files.")
@@ -689,6 +691,8 @@ for i, (dvar, cfg) in enumerate(DEMO_VARS.items()):
     ax = axes[i]
     counts = (subj_df.dropna(subset=[dvar])
               .groupby(["group", dvar]).size().unstack(fill_value=0))
+    print(f"{dvar} distribution:")
+    print(counts)
     counts.T.plot(kind="bar", ax=ax, color=[PAL["NB"], PAL["AB"]], rot=25, edgecolor="white")
     ax.set_title(f"{dvar} by Group"); ax.set_xlabel("")
     ax.set_ylabel("Count"); ax.legend(title="Group")
