@@ -567,6 +567,7 @@ for grp in ["NB","AB"]:
         r, p = stats.pearsonr(sub["n_vig_correct"], sub["acc_all"])
         print(f"  {grp}: r(vigilance, accuracy) = {r:.3f}, p = {p:.4f}")
 
+# Contributed by Shreya
 # ═══════════════════════════════════════════════════════════════════════════
 # COMBO F: Frame Type × Confidence
 # ═══════════════════════════════════════════════════════════════════════════
